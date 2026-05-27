@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miss Universe México 2026 — Quiniela</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #F0D98A;
+  --gold-dim: #8a6e2f;
+  --bg: #0d0d0d;
+  --bg2: #161616;
+  --bg3: #1e1e1e;
+  --border: rgba(201,168,76,0.2);
+  --border-bright: rgba(201,168,76,0.5);
+  --text: #f0ede8;
+  --text2: #a09a90;
+  --green-bg: rgba(50,120,70,0.2);
+  --green: #5ec97a;
+  --red-bg: rgba(180,50,50,0.15);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+/* HEADER */
+.header {
+  text-align: center;
+  padding: 32px 20px 20px;
+  border-bottom: 0.5px solid var(--border);
+  background: linear-gradient(180deg, rgba(201,168,76,0.06) 0%, transparent 100%);
+  position: relative;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.crown-icon { font-size: 28px; margin-bottom: 6px; }
+.header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+.header p {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 4px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* TABS */
+.tabs {
+  display: flex;
+  border-bottom: 0.5px solid var(--border);
+  background: var(--bg2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.tab {
+  flex: 1;
+  padding: 12px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text2);
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+/* CONTENT */
+.content { padding: 16px; max-width: 680px; margin: 0 auto; }
+/* SEARCH */
+.search-wrap { position: relative; margin-bottom: 14px; }
+.search-wrap svg {
+  position: absolute;
+  left: 10px; top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.4;
+}
+.search-bar {
+  width: 100%;
+  padding: 9px 12px 9px 34px;
+  background: var(--bg3);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-bar:focus { border-color: var(--border-bright); }
+.search-bar::placeholder { color: var(--text2); }
+/* INFO BOX */
+.info-box {
+  background: rgba(201,168,76,0.06);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.info-box span { color: var(--gold); font-weight: 500; }
+/* CANDIDATE CARD */
+.cand-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  transition: border-color 0.2s;
+}
+.cand-card:hover { border-color: var(--border-bright); }
+.cand-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.estado-pill {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: rgba(201,168,76,0.1);
+  color: var(--gold);
+  border: 0.5px solid var(--border);
+  white-space: nowrap;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.cand-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+}
+.total-pts {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--gold);
+  min-width: 32px;
+  text-align: right;
+}
+.total-pts .max { font-size: 11px; color: var(--text2); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+/* CRITERIA */
+.criteria-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.criterion { }
+.crit-label { font-size: 10px; color: var(--text2); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 3px; }
+.stars { display: flex; gap: 3px; }
+.star {
+  font-size: 18px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.1);
+  transition: color 0.1s, transform 0.1s;
+  line-height: 1;
+  user-select: none;
+}
+.star.on { color: var(--gold); }
+.star:hover { transform: scale(1.15); }
+/* QUINELA */
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.section-sub { font-size: 13px; color: var(--text2); margin-bottom: 16px; }
+.pick-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+}
+.pick-icon { font-size: 20px; min-width: 28px; text-align: center; }
+.pick-label { font-size: 12px; color: var(--text2); min-width: 90px; letter-spacing: 0.04em; }
+.pick-select {
+  flex: 1;
+  background: var(--bg3);
+  border: 0.5px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 6px 8px;
+  outline: none;
+}
+.pick-select:focus { border-color: var(--border-bright); }
+.quinela-summary {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(201,168,76,0.04);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+}
+.quinela-summary h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: var(--text2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+.summary-item:last-child { border-bottom: none; }
+.summary-pos { font-size: 18px; min-width: 28px; }
+.summary-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: var(--text);
+}
+.summary-estado { font-size: 11px; color: var(--text2); }
+/* RANKING */
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 6px;
+  transition: border-color 0.2s;
+}
+.ranking-item:hover { border-color: var(--border-bright); }
+.rank-pos {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  min-width: 32px;
+  color: var(--text2);
+}
+.rank-pos.gold { color: #C9A84C; }
+.rank-pos.silver { color: #9e9e9e; }
+.rank-pos.bronze { color: #a0522d; }
+.rank-info { flex: 1; }
+.rank-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: var(--text);
+}
+.rank-estado { font-size: 11px; color: var(--text2); }
+.rank-bar-wrap { width: 60px; }
+.rank-bar-bg {
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.rank-bar-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+.rank-pts {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--gold);
+  min-width: 36px;
+  text-align: right;
+}
+.empty-state {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--text2);
+}
+.empty-state .big { font-size: 40px; margin-bottom: 12px; }
+.empty-state p { font-size: 14px; }
+/* UTILS */
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="crown-icon">♛</div>
+  <h1>Miss Universe México 2026</h1>
+  <p>27 de mayo · Quiniela & Calificador</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('calificar')">⭐ Calificar</button>
+  <button class="tab" onclick="showTab('quinela')">♛ Quiniela</button>
+  <button class="tab" onclick="showTab('ranking')">↑ Ranking</button>
+</div>
+
+<!-- TAB: CALIFICAR -->
+<div class="content" id="tab-calificar">
+  <div class="info-box">
+    Califica cada candidata en <span>5 criterios</span> con estrellas del 1 al 5.
+    Puntaje máximo: <span>25 pts</span> por candidata.
+  </div>
+  <div class="search-wrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input class="search-bar" type="text" id="searchBox" placeholder="Buscar por nombre o estado..." oninput="filterCards()">
+  </div>
+  <div id="cards-container"></div>
+</div>
+
+<!-- TAB: QUINELA -->
+<div class="content hidden" id="tab-quinela">
+  <div class="section-title">Mi quiniela</div>
+  <p class="section-sub">¿Quién crees que va a ganar? Elige antes de que empiece el show.</p>
+  <div id="quinela-picks"></div>
+  <div class="quinela-summary" id="quinela-summary"></div>
+</div>
+
+<!-- TAB: RANKING -->
+<div class="content hidden" id="tab-ranking">
+  <div class="info-box" style="margin-bottom:14px">
+    Ordenadas por tu puntuación total. Se actualiza en tiempo real mientras calificas.
+  </div>
+  <div id="ranking-container"></div>
+</div>
+
+<script>
+const candidatas = [
+  {id:0,nombre:"Diana Marín Sandoval",estado:"Aguascalientes"},
+  {id:1,nombre:"Samantha Bastidas",estado:"Baja California"},
+  {id:2,nombre:"Selene Zazueta",estado:"Baja California Sur"},
+  {id:3,nombre:"Maje Venegas",estado:"Campeche"},
+  {id:4,nombre:"Catherine López",estado:"Chiapas"},
+  {id:5,nombre:"Areli Favela",estado:"Chihuahua"},
+  {id:6,nombre:"María Zepeda",estado:"Colima"},
+  {id:7,nombre:"Glenda Makhlouf",estado:"Coahuila"},
+  {id:8,nombre:"Ximena Ochoa",estado:"Ciudad de México"},
+  {id:9,nombre:"Isela Hernández",estado:"Durango"},
+  {id:10,nombre:"Jimena Madrigal",estado:"Estado de México"},
+  {id:11,nombre:"Ana Cristina Muñoz",estado:"Guanajuato"},
+  {id:12,nombre:"Fernanda Abaroa",estado:"Guerrero"},
+  {id:13,nombre:"Angélica Arredondo",estado:"Hidalgo"},
+  {id:14,nombre:"María Vargas",estado:"Jalisco"},
+  {id:15,nombre:"Mariana Macías",estado:"Michoacán"},
+  {id:16,nombre:"Zayda Ríos",estado:"Morelos"},
+  {id:17,nombre:"Evelia Morales",estado:"Nayarit"},
+  {id:18,nombre:"Arisbe Cueto",estado:"Nuevo León"},
+  {id:19,nombre:"Estefany Luna",estado:"Oaxaca"},
+  {id:20,nombre:"Ale Juarico",estado:"Puebla"},
+  {id:21,nombre:"Ithza Andrade",estado:"Querétaro"},
+  {id:22,nombre:"Naxca Maureen Doty",estado:"Quintana Roo"},
+  {id:23,nombre:"Anylu Martínez",estado:"San Luis Potosí"},
+  {id:24,nombre:"Cristina Guillén",estado:"Sinaloa"},
+  {id:25,nombre:"Moneth Chio",estado:"Sonora"},
+  {id:26,nombre:"Ximena Aranda",estado:"Tabasco"},
+  {id:27,nombre:"Gisella Flores",estado:"Tamaulipas"},
+  {id:28,nombre:"Diana Castillo",estado:"Tlaxcala"},
+  {id:29,nombre:"Génesis Vera",estado:"Veracruz"},
+  {id:30,nombre:"Carla Osorio",estado:"Yucatán"},
+  {id:31,nombre:"Viridiana Ovalle",estado:"Zacatecas"}
+];
+
+const criterios = [
+  {key:"pasarela",label:"Pasarela"},
+  {key:"traje",label:"Traje típico"},
+  {key:"entrevista",label:"Entrevista"},
+  {key:"presencia",label:"Presencia escénica"},
+  {key:"belleza",label:"Belleza total"}
+];
+
+let scores = {};
+candidatas.forEach(c => {
+  scores[c.id] = {pasarela:0,traje:0,entrevista:0,presencia:0,belleza:0};
+});
+
+let quinela = {ganadora:null,primera:null,segunda:null,tercera:null};
+
+function getTotal(id){
+  const s = scores[id];
+  return s.pasarela+s.traje+s.entrevista+s.presencia+s.belleza;
+}
+
+function setScore(id, key, val){
+  scores[id][key] = val;
+  const el = document.getElementById('total-'+id);
+  if(el) el.innerHTML = getTotal(id)+'<span class="max">/25</span>';
+  for(let i=1;i<=5;i++){
+    const s = document.getElementById('star-'+id+'-'+key+'-'+i);
+    if(s) s.className='star'+(i<=val?' on':'');
+  }
+  const tab = document.getElementById('tab-ranking');
+  if(tab && !tab.classList.contains('hidden')) renderRanking();
+}
+
+function renderCards(filter){
+  filter = (filter||'').toLowerCase();
+  const list = candidatas.filter(c =>
+    !filter || c.nombre.toLowerCase().includes(filter) || c.estado.toLowerCase().includes(filter)
+  );
+  document.getElementById('cards-container').innerHTML = list.map(c => `
+    <div class="cand-card">
+      <div class="cand-header">
+        <span class="estado-pill">${c.estado}</span>
+        <span class="cand-name">${c.nombre}</span>
+        <span class="total-pts" id="total-${c.id}">${getTotal(c.id)}<span class="max">/25</span></span>
+      </div>
+      <div class="criteria-grid">
+        ${criterios.map(cr => `
+          <div class="criterion">
+            <div class="crit-label">${cr.label}</div>
+            <div class="stars">
+              ${[1,2,3,4,5].map(n => `<span class="star${scores[c.id][cr.key]>=n?' on':''}" id="star-${c.id}-${cr.key}-${n}" onclick="setScore(${c.id},'${cr.key}',${n})">★</span>`).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCards(){
+  renderCards(document.getElementById('searchBox').value);
+}
+
+function renderQuinela(){
+  const positions = [
+    {key:'ganadora',icon:'♛',label:'Ganadora'},
+    {key:'primera',icon:'🥈',label:'1ra Finalista'},
+    {key:'segunda',icon:'🥉',label:'2da Finalista'},
+    {key:'tercera',icon:'4°',label:'4° Lugar'}
+  ];
+  document.getElementById('quinela-picks').innerHTML = positions.map(p => `
+    <div class="pick-row">
+      <span class="pick-icon">${p.icon}</span>
+      <span class="pick-label">${p.label}</span>
+      <select class="pick-select" onchange="setQuinela('${p.key}',this.value)">
+        <option value="">— elige —</option>
+        ${candidatas.map(c => `<option value="${c.id}"${quinela[p.key]==c.id?' selected':''}>${c.nombre} · ${c.estado}</option>`).join('')}
+      </select>
+    </div>
+  `).join('');
+  renderSummary();
+}
+
+function setQuinela(pos, val){
+  quinela[pos] = val===''?null:parseInt(val);
+  renderSummary();
+}
+
+function renderSummary(){
+  const map = {
+    ganadora:{icon:'♛',label:'Ganadora'},
+    primera:{icon:'🥈',label:'1ra Finalista'},
+    segunda:{icon:'🥉',label:'2da Finalista'},
+    tercera:{icon:'4°',label:'4° Lugar'}
+  };
+  const filled = Object.entries(quinela).filter(([,v])=>v!==null&&v!==undefined);
+  if(!filled.length){
+    document.getElementById('quinela-summary').innerHTML = '<p style="font-size:13px;color:var(--text2);text-align:center;padding:12px">Elige tus favoritas arriba para ver el resumen.</p>';
+    return;
+  }
+  document.getElementById('quinela-summary').innerHTML = `
+    <h3>Tu quiniela</h3>
+    ${filled.map(([pos,id])=>{
+      const c = candidatas[id]; const m = map[pos];
+      return `<div class="summary-item">
+        <span class="summary-pos">${m.icon}</span>
+        <div>
+          <div class="summary-name">${c.nombre}</div>
+          <div class="summary-estado">${m.label} · ${c.estado}</div>
+        </div>
+      </div>`;
+    }).join('')}
+  `;
+}
+
+function renderRanking(){
+  const sorted = candidatas.map(c=>({...c,total:getTotal(c.id)})).sort((a,b)=>b.total-a.total);
+  const hasAny = sorted.some(c=>c.total>0);
+  if(!hasAny){
+    document.getElementById('ranking-container').innerHTML = `
+      <div class="empty-state">
+        <div class="big">♛</div>
+        <p>Aún no hay calificaciones.</p>
+        <p style="margin-top:6px;font-size:12px">Usa la pestaña Calificar durante el show.</p>
+      </div>`;
+    return;
+  }
+  document.getElementById('ranking-container').innerHTML = sorted.map((c,i)=>{
+    const pct = Math.round((c.total/25)*100);
+    let posClass = 'rank-pos';
+    let posText = i+1;
+    if(i===0){posClass='rank-pos gold';posText='🥇';}
+    else if(i===1){posClass='rank-pos silver';posText='🥈';}
+    else if(i===2){posClass='rank-pos bronze';posText='🥉';}
+    return `<div class="ranking-item">
+      <span class="${posClass}">${posText}</span>
+      <div class="rank-info">
+        <div class="rank-name">${c.nombre}</div>
+        <div class="rank-estado">${c.estado}</div>
+      </div>
+      <div class="rank-bar-wrap">
+        <div class="rank-bar-bg"><div class="rank-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <span class="rank-pts">${c.total}</span>
+    </div>`;
+  }).join('');
+}
+
+function showTab(tab){
+  ['calificar','quinela','ranking'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('hidden', t!==tab);
+  });
+  document.querySelectorAll('.tab').forEach((el,i)=>{
+    el.classList.toggle('active', ['calificar','quinela','ranking'][i]===tab);
+  });
+  if(tab==='quinela') renderQuinela();
+  if(tab==='ranking') renderRanking();
+}
+
+renderCards();
+</script>
+</body>
+</html>
